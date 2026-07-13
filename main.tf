@@ -4,17 +4,6 @@ locals {
   has_redrive                 = trimspace(var.redrive_arn) != ""
   create_customer_managed_key = trimspace(var.kms_alias) != ""
 
-  common_tags = {
-    "cost-centre"      = var.cc_tags.cost_centre
-    "account-code"     = var.cc_tags.account_code
-    "portfolio-id"     = var.cc_tags.portfolio_id
-    "project-id"       = var.cc_tags.project_id
-    "service-id"       = var.cc_tags.service_id
-    "environment-type" = var.cc_tags.environment_type
-    "owner-business"   = var.cc_tags.owner_business
-    "budget-holder"    = var.cc_tags.budget_holder
-  }
-
   effective_kms_key_id = local.create_customer_managed_key ? aws_kms_key.this[0].key_id : (
     trimspace(var.kms_key) != "" ? var.kms_key : null
   )
@@ -37,7 +26,7 @@ resource "aws_kms_key" "this" {
   is_enabled              = true
   policy                  = trimspace(var.kms_key_policy) != "" ? var.kms_key_policy : null
 
-  tags = local.common_tags
+  tags = var.tags
 }
 
 resource "aws_kms_alias" "this" {
@@ -66,7 +55,7 @@ resource "aws_sqs_queue" "this" {
     maxReceiveCount     = var.max_receive_count
   }) : null
 
-  tags = local.common_tags
+  tags = var.tags
 }
 
 resource "aws_sqs_queue_policy" "this" {

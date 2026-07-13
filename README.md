@@ -36,9 +36,8 @@ Use this module to provision a single SQS queue with optional FIFO, DLQ, queue p
 | Name | Description | Type | Default | Required |
 |------|-------------|------|---------|:--------:|
 | name | A descriptive name for the SQS queue. FIFO queues must end with .fifo | string | n/a | yes |
-| environment | Environment identifier (dev/test/prod etc.) | string | n/a | yes |
 | policy | Queue policy JSON, empty to disable, or "default" for generated policy | string | "" | no |
-| cc_tags | Platform standard cost-centre tags | object | n/a | yes |
+| tags | Tags to be applied to resources. Must include all mandatory keys: account-code, cost-centre, portfolio-id, project-id, service-id, environment-type, owner-business, budget-holder | map(string) | n/a | yes |
 | visibility_timeout_seconds | Queue visibility timeout | number | 30 | no |
 | message_retention_seconds | Queue retention period | number | 345600 | no |
 | max_message_size | Max message size | number | 262144 | no |
@@ -71,16 +70,15 @@ Use this module to provision a single SQS queue with optional FIFO, DLQ, queue p
 module "sqs" {
   source      = "github.com/your-org/core-cloud-sqs-tf-module"
   name        = "orders-events"
-  environment = "dev"
-  cc_tags = {
-    cost_centre      = "cc-001"
-    account_code     = "ac-001"
-    portfolio_id     = "pf-001"
-    project_id       = "pr-001"
-    service_id       = "orders"
-    environment_type = "dev"
-    owner_business   = "platform"
-    budget_holder    = "engineering"
+  tags = {
+    account-code     = "ac-001"
+    cost-centre      = "cc-001"
+    portfolio-id     = "pf-001"
+    project-id       = "pr-001"
+    service-id       = "orders"
+    environment-type = "dev"
+    owner-business   = "platform"
+    budget-holder    = "engineering"
   }
 }
 ```
@@ -91,16 +89,15 @@ module "sqs" {
 module "sqs" {
   source                      = "github.com/your-org/core-cloud-sqs-tf-module"
   name                        = "orders-events.fifo"
-  environment                 = "dev"
-  cc_tags = {
-    cost_centre      = "cc-001"
-    account_code     = "ac-001"
-    portfolio_id     = "pf-001"
-    project_id       = "pr-001"
-    service_id       = "orders"
-    environment_type = "dev"
-    owner_business   = "platform"
-    budget_holder    = "engineering"
+  tags = {
+    account-code     = "ac-001"
+    cost-centre      = "cc-001"
+    portfolio-id     = "pf-001"
+    project-id       = "pr-001"
+    service-id       = "orders"
+    environment-type = "dev"
+    owner-business   = "platform"
+    budget-holder    = "engineering"
   }
   fifo_queue                  = true
   content_based_deduplication = true
@@ -113,16 +110,15 @@ module "sqs" {
 module "sqs" {
   source      = "github.com/your-org/core-cloud-sqs-tf-module"
   name        = "orders-events"
-  environment = "dev"
-  cc_tags = {
-    cost_centre      = "cc-001"
-    account_code     = "ac-001"
-    portfolio_id     = "pf-001"
-    project_id       = "pr-001"
-    service_id       = "orders"
-    environment_type = "dev"
-    owner_business   = "platform"
-    budget_holder    = "engineering"
+  tags = {
+    account-code     = "ac-001"
+    cost-centre      = "cc-001"
+    portfolio-id     = "pf-001"
+    project-id       = "pr-001"
+    service-id       = "orders"
+    environment-type = "dev"
+    owner-business   = "platform"
+    budget-holder    = "engineering"
   }
   redrive_arn       = "arn:aws:sqs:eu-west-2:111122223333:orders-events-dlq"
   max_receive_count = 5
@@ -135,16 +131,15 @@ module "sqs" {
 module "sqs" {
   source      = "github.com/your-org/core-cloud-sqs-tf-module"
   name        = "orders-events"
-  environment = "dev"
-  cc_tags = {
-    cost_centre      = "cc-001"
-    account_code     = "ac-001"
-    portfolio_id     = "pf-001"
-    project_id       = "pr-001"
-    service_id       = "orders"
-    environment_type = "dev"
-    owner_business   = "platform"
-    budget_holder    = "engineering"
+  tags = {
+    account-code     = "ac-001"
+    cost-centre      = "cc-001"
+    portfolio-id     = "pf-001"
+    project-id       = "pr-001"
+    service-id       = "orders"
+    environment-type = "dev"
+    owner-business   = "platform"
+    budget-holder    = "engineering"
   }
   kms_alias = "orders-events-sqs"
 }
@@ -156,16 +151,15 @@ module "sqs" {
 module "sqs" {
   source      = "github.com/your-org/core-cloud-sqs-tf-module"
   name        = "orders-events"
-  environment = "dev"
-  cc_tags = {
-    cost_centre      = "cc-001"
-    account_code     = "ac-001"
-    portfolio_id     = "pf-001"
-    project_id       = "pr-001"
-    service_id       = "orders"
-    environment_type = "dev"
-    owner_business   = "platform"
-    budget_holder    = "engineering"
+  tags = {
+    account-code     = "ac-001"
+    cost-centre      = "cc-001"
+    portfolio-id     = "pf-001"
+    project-id       = "pr-001"
+    service-id       = "orders"
+    environment-type = "dev"
+    owner-business   = "platform"
+    budget-holder    = "engineering"
   }
   policy = "default"
 }
@@ -174,6 +168,8 @@ module "sqs" {
 ## Module Guidance
 
 - `kms_alias` takes precedence over `kms_key` when both are provided.
+- The module applies `var.tags` directly to supported resources.
+- Additional non-mandatory tags can still be supplied in `tags`.
 
 ## Scope Boundaries
 
