@@ -8,29 +8,29 @@ variable "name" {
   }
 }
 
-variable "environment" {
-  description = "The environment the SQS queue is running in, such as dev, test, or prod"
-  type        = string
-}
-
 variable "policy" {
   description = "Queue policy JSON. Set to empty string to skip queue policy creation, or 'default' to use the module default policy"
   type        = string
   default     = ""
 }
 
-variable "cc_tags" {
-  description = "Platform standard cost-centre tags"
-  type = object({
-    cost_centre      = string
-    account_code     = string
-    portfolio_id     = string
-    project_id       = string
-    service_id       = string
-    environment_type = string
-    owner_business   = string
-    budget_holder    = string
-  })
+variable "tags" {
+  description = "Tags to be applied to resources"
+  type        = map(string)
+
+  validation {
+    condition = alltrue([
+      contains(keys(var.tags), "account-code"),
+      contains(keys(var.tags), "cost-centre"),
+      contains(keys(var.tags), "portfolio-id"),
+      contains(keys(var.tags), "project-id"),
+      contains(keys(var.tags), "service-id"),
+      contains(keys(var.tags), "environment-type"),
+      contains(keys(var.tags), "owner-business"),
+      contains(keys(var.tags), "budget-holder")
+    ])
+    error_message = "Tags must include all mandatory fields."
+  }
 }
 
 variable "visibility_timeout_seconds" {
