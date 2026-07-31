@@ -1,6 +1,6 @@
 # Core Cloud SQS Terraform Module
 
-Use this module to provision a single SQS queue with optional FIFO, DLQ, queue policy, and KMS encryption in a platform-standard pattern.
+Use this module to provision a single SQS queue with optional FIFO, DLQ, queue policy, and KMS encryption.
 
 ## Features
 
@@ -9,7 +9,6 @@ Use this module to provision a single SQS queue with optional FIFO, DLQ, queue p
 - Optional queue policy (custom JSON or generated default)
 - Optional customer-managed KMS key creation
 - Optional use of an existing KMS key
-- Platform standard cost-centre tagging
 
 ## Requirements
 
@@ -181,14 +180,3 @@ module "sqs" {
 - `kms_alias` takes precedence over `kms_key` when both are provided.
 - The module applies `var.tags` directly to supported resources.
 - Additional non-mandatory tags can still be supplied in `tags`.
-
-## Scope Boundaries
-
-- Principal access management is handled outside this module using Identity Center roles and external IAM policies.
-
-## Testing
-
-- `terraform fmt -recursive`
-- `terraform init -backend=false`
-- `terraform validate`
-- `terraform test` (module test scenarios in tests/)
