@@ -14,10 +14,6 @@ data "aws_caller_identity" "current" {
   count = local.use_default_queue_policy ? 1 : 0
 }
 
-data "aws_region" "current" {
-  count = local.use_default_queue_policy ? 1 : 0
-}
-
 resource "aws_kms_key" "this" {
   count = local.create_customer_managed_key ? 1 : 0
 
