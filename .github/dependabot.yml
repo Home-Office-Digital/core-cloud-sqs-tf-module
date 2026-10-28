@@ -31,7 +31,6 @@ updates:
           prefix: "chore(TF)"
       labels:
           - "dependencies"
-          - "patch"
           - "terraform"
       groups:
           terraform-security:
