@@ -15,7 +15,7 @@ Use this module to provision a single SQS queue with optional FIFO, DLQ, queue p
 | Name | Version |
 | ---- | ------- |
 | <a name="requirement_terraform"></a> [terraform](#requirement\_terraform) | >= 1.5.0 |
-| <a name="requirement_aws"></a> [aws](#requirement\_aws) | ~> 5.40 |
+| <a name="requirement_aws"></a> [aws](#requirement\_aws) | >= 5.88.0 |
 
 ## Providers
 
